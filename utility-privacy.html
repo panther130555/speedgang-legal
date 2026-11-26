@@ -181,7 +181,7 @@
     <div class="legal-card">
       <div class="doc-header">
         <h1>Privacy Policy — SpeedGANG Utility Bot</h1>
-        <span class="updated">Last updated: 26 November 2026</span>
+        <span class="updated">Last updated: 27 November 2026</span>
       </div>
 
       <div class="disclaimer-box">
@@ -199,6 +199,8 @@
       <p>It runs the server's support tickets: members open a ticket from the bot's ticket panel, staff claim and handle
         it, and when the ticket is closed the bot makes a transcript of it so staff can review the case later. It also
         counts which staff member handled each ticket, for a weekly staff activity leaderboard.</p>
+      <p>Staff can also give a member a timed moderation role (for example a mute). The bot removes it when the time is
+        up, and if the member leaves and rejoins before then, it puts the role back when they rejoin.</p>
 
       <h2>Messages the bot reads</h2>
       <p>The bot reads messages only in ticket channels and ticket log channels. It does not read or store messages
@@ -216,12 +218,16 @@
           in the database instead.</li>
         <li><strong>Staff activity:</strong> for each handled ticket, the staff member's user ID and username, the
           ticket category and when it was handled.</li>
+        <li><strong>Timed roles:</strong> the member's user ID and username, which roles were added or removed, the
+          reason staff gave, who applied or lifted it, and when it started and expires. To see when someone rejoins,
+          the bot receives Discord's member join events but does not store them.</li>
       </ul>
       <p>The bot does not store email addresses, IP addresses, or messages from outside tickets.</p>
 
       <h2>Where the data lives, and for how long</h2>
       <p>Data is stored in a MongoDB Atlas database, which encrypts data at rest. Ticket records and transcripts are
-        kept until staff delete them, so that past cases can be reviewed. Transcript files posted in Discord are kept
+        kept until staff delete them, so that past cases can be reviewed. Timed role records stay after the role
+        expires, as a history of past cases. Transcript files posted in Discord are kept
         under Discord's own rules.</p>
 
       <h2>Who can see your data</h2>
@@ -230,7 +236,7 @@
 
       <h2>Deleting your data</h2>
       <p>Open a support ticket in IShowSpeed's Support Server, or message a server admin, and ask for your data to be
-        deleted. Staff can remove your ticket records and transcripts.</p>
+        deleted. Staff can remove your ticket records, transcripts and timed role history.</p>
 
       <h2>Changes to this policy</h2>
       <p>If what the bot collects changes, this page will be updated and the date at the top will change.</p>
